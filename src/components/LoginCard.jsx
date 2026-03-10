@@ -56,8 +56,6 @@ export default function LoginCard() {
           <label>
             <input type="checkbox" /> Remember me
           </label>
-
-          <span className="forgot">Forgot password?</span>
         </div>
       </form>
     </motion.div>
