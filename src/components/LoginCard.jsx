@@ -2,24 +2,37 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import InputField from "./InputField";
 import LoginButton from "./LoginButton";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 export default function LoginCard() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const navigate = useNavigate();
 
-  const handleSubmit = e => {
+  const handleSubmit = async e => {
     e.preventDefault();
     setLoading(true);
     setError("");
 
-    setTimeout(() => {
-      if (email !== "admin@example.com" || password !== "admin") {
-        setError("Invalid email or password");
+    try {
+      const res = await axios.post(`${import.meta.env.VITE_API_URL}/auth/login`, {
+        email: email,
+      });
+
+      if (res.data?.accessToken) {
+        localStorage.setItem("accessToken", res.data.accessToken);
+        navigate("/home"); // redirect to home page
+      } else {
+        setError("Login failed");
       }
-      setLoading(false);
-    }, 1500);
+    } catch (err) {
+      console.log(err);
+      
+      setError("Unable to login");
+    }
   };
 
   return (
