@@ -24,7 +24,7 @@ export default function LoginCard() {
 
       if (res.data?.accessToken) {
         localStorage.setItem("accessToken", res.data.accessToken);
-        navigate("/home"); // redirect to home page
+        navigate("/home-page"); // redirect to home page
       } else {
         setError("Login failed");
       }
